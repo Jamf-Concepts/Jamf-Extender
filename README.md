@@ -65,13 +65,9 @@ Open **Preferences** in the popup or the **Jamf Extender** sidebar panel to adju
 
 - **Jamf Manager for Android**: Support for the new whitelabel console. The extension is now compatible with `*.manager-for-android.jamfcloud.com`.
 
-### Developer mode
+### ASM / ABM extender
 
-A hidden, session-only switch for features that are built but not yet public. Add `?developer=true` to the URL of any page Jamf Extender runs on and refresh — a **Developer** section appears in the Extender flyout and the toolbar popup with one toggle per pre-release feature (all off until you flip them) and an **Exit developer mode** button. It resets when you close the browser, is never saved to your preferences, and never appears in a preferences export.
-
-### ASM / ABM extender is now public
-
-The Apple School Manager / Apple Business Manager tools are shown by default — no developer mode needed. Use the **ASM / ABM extender** preference in the popup or the sidebar panel to turn them off or on; it applies immediately. Developer mode remains available for future pre-release features.
+Use the **ASM / ABM extender** preference in the popup or the sidebar panel to turn them off or on; it applies immediately.
 
 ### ASM / ABM nav buttons are back to a plain gear icon
 
@@ -364,7 +360,6 @@ A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Conc
 
 ### General
 
-- **Developer mode (hidden, session-only)** — Add `?developer=true` to the URL of any page Jamf Extender runs on and refresh. A **Developer** section (badge: `session`) appears in the Extender flyout and the toolbar popup, listing each pre-release feature as a toggle — all off until you flip them — plus **Exit developer mode** (`?developer=false` + refresh also exits). It applies across every site the extension runs on, is never written to your saved preferences or included in a preferences export, and resets when the browser closes. No features are gated right now.
 - **Persistent Status Pill** — Always-visible indicator showing extension state (awaiting login, needs configuration, credentials expired, permissions needed, or active). Appears on Jamf Pro and Security Cloud pages; on Protect / RADAR / Manager for Android the sidebar panel replaces it (restorable via the pill preference).
 - **Nav Bar Shortcuts** — Bookmark any Jamf Pro page as a quick-link shortcut button in the top navigation bar. Click "Add Current Page" in the sidebar Shortcuts section to add it. Shortcuts appear as pill-shaped buttons centered in the top nav bar, with active-page highlighting. Two scopes: **This Portal** stores a full URL scoped to one Jamf Pro instance, and **Global (All Portals)** stores a path-only string ("/computers.html") that resolves to whichever portal is currently open — perfect for pages that have no instance-specific ID. Manage both scopes (edit, reorder, delete) in the sidebar panel's Shortcuts section.
 - **Sidebar Settings Panel** — An "Extender" button in the left navigation opens a flyout panel with the same settings as the toolbar popup. On Jamf Pro the button sits in the sidebar navigation (above "Resource Center") and the panel includes everything: MUT button (opens full Mass Update Tool overlay inline), Preferences (shimmer, hide dashboard setup cards, Security Cloud panel toggle, Jamf Protect panel toggle, nav bar color), Shortcuts (list, reorder, edit, delete, add current page), Portal Groups (add/delete, with optional Security Cloud and Protect linking), and Configurations (Quick Setup, manual credential entry). **Jamf Protect, Jamf Security Cloud (RADAR) and Jamf Manager for Android** get the same panel from their own left navigation ("Protect Extender" / "Security Cloud Extender", replacing the status pill there): the portal's own credentials are front-and-center in Configurations, Shortcuts/Preferences work the same, and Jamf-Pro-only tools (MUT, Portal Groups, custom domains) are hidden. Closes on re-click, click outside, Escape, or page navigation. Panel repositions when the sidebar collapses/expands.
