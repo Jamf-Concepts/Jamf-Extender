@@ -54,20 +54,19 @@ Open **Preferences** in the popup or the **Jamf Extender** sidebar panel to adju
 
 - **Extender panel in the sidebar of every console** — Jamf Protect, Jamf Security Cloud (RADAR) and Jamf Manager for Android now get the same "Extender" flyout settings panel as Jamf Pro, replacing the floating status pill on those consoles. The button sits in each portal's own left navigation ("Protect Extender" / "Security Cloud Extender") and the panel is portal-aware: the credentials for the console you're on are front-and-center, Jamf-Pro-only tools stay out of the way, and the status-pill toggle in Preferences brings the old pill back if you prefer it.
 - **ASM / ABM: Unlimited app licenses** — Apple now gives free apps an unlimited license count, reported as 2,147,483,647. The Location / Org Unit Apps and Books list shows **Unlimited** for those titles instead of the raw number, and the summary counts them separately (for example "120 + 3 unlimited titles").
-- **Jamf Security Cloud setup works on Safari and Firefox** — **Set Up Automatically** in the toolbar popup no longer fails with "XSRF-TOKEN cookie not found" on Safari (and Firefox); when the extension can't use the portal session directly, the key and local-admin setup now run from the open Jamf Security Cloud tab (#41)
-- **Jamf Security Cloud setup suggests the right admin email** — the local-admin email in the toolbar popup is now pre-filled only from the saved credentials of the customer in the open Jamf Security Cloud tab, never from another tenant's (MSPs with several customers saved) (#41)
-- **Search result columns are remembered** — on computer and mobile device search results, reordered, hidden and added columns (including Extension Attributes) come back the next time results with the same displayed fields open, and removing the Management ID column sticks. **Reset columns** in the Columns picker restores the default layout (#54)
+- **Jamf Security Cloud setup works on Safari and Firefox** — **Set Up Automatically** in the toolbar popup no longer fails with "XSRF-TOKEN cookie not found" on Safari (and Firefox); the key and local-admin setup now run from the open Jamf Security Cloud tab when needed
+- **Jamf Security Cloud setup suggests the right admin email** — the local-admin email in the toolbar popup is now pre-filled only from the saved credentials of the customer in the open Jamf Security Cloud tab, never from another tenant's (MSPs with several customers saved)
+- **Search result columns are remembered** — on computer and mobile device search results, reordered, hidden and added columns (including Extension Attributes) come back the next time results with the same displayed fields open, and removing the Management ID column sticks. **Reset columns** in the Columns picker restores the default layout
 - **Search result column fixes** — Extension Attribute columns now fill in their values, a removed Extension Attribute column can be added again, and hidden added columns are left out of the CSV export
-- **Straight to the inventory list** — Option-click (Alt-click) **Search inventory** under Computers or Devices in the side nav to open the full list of computers or mobile devices without stopping at the search form. Turn on the **Nav goes straight to inventory list** preference (popup + sidebar panel, default off) to make that the normal click; Option-click then opens the search form. Spotlight also lists **Computers — All Inventory** and **Devices — All Inventory** (#6)
+- **Straight to the inventory list** — Option-click (Alt-click) **Search inventory** under Computers or Devices in the side nav to open the full list of computers or mobile devices without stopping at the search form. Turn on the **Nav goes straight to inventory list** preference (popup + sidebar panel, default off) to make that the normal click; Option-click then opens the search form. Spotlight also lists **Computers — All Inventory** and **Devices — All Inventory**
 - **Change Management Logs: Export CSV** — The filter bar has an Export CSV button that downloads the entries currently shown, so a filtered view can be analysed in a spreadsheet.
 - **Packages: Scan Package Usage in Continuous view** — The scan button, Used column and delete now also work when your Table View Option preference is Continuous; the button sits above the table because that view has no pagination bar.
 - **AI Visibility block buttons are back** — after a Jamf Account page update, **Configure Additional Blocks**, the per-product **Block {product}** links and the **Block Configured in Protect** pills had stopped appearing on the AI Visibility page. They show again.
-
 - **Jamf Manager for Android**: Support for the new whitelabel console. The extension is now compatible with `*.manager-for-android.jamfcloud.com`.
 
-### ASM / ABM extender
+### ASM / ABM extender is now on by default
 
-Use the **ASM / ABM extender** preference in the popup or the sidebar panel to turn them off or on; it applies immediately.
+The Apple School Manager / Apple Business Manager tools are shown by default. Use the **ASM / ABM extender** preference in the popup or the sidebar panel to turn them off or on; it applies immediately.
 
 ### ASM / ABM nav buttons are back to a plain gear icon
 
@@ -76,10 +75,6 @@ The Jamf Extender logo on the Location / Organizational Unit / Management Servic
 ### AI Governance policy downloads work again
 
 On Jamf Account's AI Governance → AI Policies page, **Download Policies for Windows** and the per-policy **Export for Windows** menu item work again after Jamf changed its AI Governance API. If a download still fails, the error now includes the server's explanation.
-
-### Safari app now supports macOS Sequoia and later
-
-The Safari app's minimum macOS version is now 15.0 (Sequoia), restoring an n-2 support window of macOS 27, 26, and 15.
 
 ## What's new in 1.3.1
 
@@ -95,19 +90,15 @@ A macOS-Spotlight-style search palette for Jamf Pro. Press **⌘K** (Cmd+K or Ct
 
 ## What's new in 1.2.4
 
-### Usage Telemetry
-
-Jamf Extender now records interactions with its own UI — every button, toggle, dropdown option, and modal action — together with the Jamf Pro tenant ID (`/api/v1/m2m/tenant-id`), the feature/element, a label, the resulting value, the page context, and a timestamp. Events are buffered on-device in extension storage and mirrored to the service-worker console; nothing leaves the browser. Capture is automatic for every current and future Extender control, and a single delivery point makes adding an external collector later a one-line change.
-
 ### Attachment Scanner
 
-The search query-type dropdown on the Computers and Mobile Devices search pages gets a new **Attachments** option. Pick it, choose an advanced search / smart group / static group, and the extension scans every device in that scope for uploaded attachments — then lists the devices that have any, with the device name (opens in a new tab), the attachment count, and each file's name + size. Computer attachments come from the Jamf Pro API (Read Computers); mobile attachments are read from the device record using your active Jamf Pro session, so no extra privileges are needed.
+The search query-type dropdown on the Computers and Mobile Devices search pages gets a new **Attachments** option. Pick it, choose an advanced search / smart group / static group, and the extension scans every device in that scope for uploaded attachments — then lists the devices that have any, with the device name (opens in a new tab), the attachment count, and each file's name + size. It runs on your active Jamf Pro session, so no extra privileges are needed.
 
 ### Packages — Usage Scan, Delete Unused, Download
 
-On Settings → Computer Management → Packages, a new **Scan Package Usage** button next to the pagination summary walks every policy and Computer PreStage Enrollment to find packages that aren't referenced anywhere. After the scan a new **Used** column appears to the left of the row-select checkboxes with green ✓ / red ✗ chips per row; hover the green ✓ for a popover listing the policies and prestages that use the package, click the red ✗ to delete it via the Pro API. The scan uses the captured Jamf Pro session token (no extra API privileges needed) so users without delete access can still see which packages are unused; only the delete action requires the new `Delete Packages` privilege on the role (auto-added by Quick Setup).
+On Settings → Computer Management → Packages, a new **Scan Package Usage** button next to the pagination summary walks every policy and Computer PreStage Enrollment to find packages that aren't referenced anywhere. After the scan a new **Used** column appears to the left of the row-select checkboxes with green ✓ / red ✗ chips per row; hover the green ✓ for a popover listing the policies and prestages that use the package, click the red ✗ to delete it. The scan uses the captured Jamf Pro session token (no extra API privileges needed) so users without delete access can still see which packages are unused; only the delete action requires the new `Delete Packages` privilege on the role (auto-added by Quick Setup).
 
-On an individual package's page a **Download** button now sits immediately to the left of **History**, matching the per-row Download button the list page already has. It's a clone of the page's own History button, so it looks and behaves like a native one in both themes. The extension resolves the package's file name and a short-lived presigned download URL in the background and hands it straight to the browser's download manager — the signed URL never reaches the page. It runs on your active Jamf Pro session (no Quick Setup needed), and only packages stored in the Jamf Cloud Distribution Service can be downloaded — the Jamf Pro API has no download path for a file-share distribution point, and that case gets a clear explanation instead of a silent failure.
+On an individual package's page a **Download** button now sits immediately to the left of **History**, matching the per-row Download button the list page already has. It matches the page's own buttons in light and dark themes and saves the file to your Downloads folder under its real name. It runs on your active Jamf Pro session (no Quick Setup needed). Only packages stored in the Jamf Cloud Distribution Service can be downloaded; for file-share distribution points you get a clear explanation instead.
 
 ### Instance Label (global)
 
@@ -115,7 +106,7 @@ A second, independent label pill that sits beside the per-origin **Nav Bar Label
 
 ### Extension Attributes in the search column picker
 
-The Columns picker on computer and mobile-device search results now lists every enabled **Extension Attribute** defined in the instance as a dynamic **Extension Attributes** group. Add any EA as a column and its values stream in for the visible rows (multi-value EAs joined with `, `). Works on advanced and basic searches for both computers and mobile devices. Mobile instances that don't expose the dedicated EA-list API fall back to harvesting EA definitions from the first device's detail record.
+The Columns picker on computer and mobile-device search results now lists every enabled **Extension Attribute** defined in the instance as a dynamic **Extension Attributes** group. Add any EA as a column and its values stream in for the visible rows (multi-value EAs joined with `, `). Works on advanced and basic searches for both computers and mobile devices.
 
 ### Column picker + CSV export on basic searches
 
@@ -125,21 +116,13 @@ Previously only Advanced Computer Searches and Advanced Mobile Device Searches g
 
 Ongoing + Recurring Check-in policies that are currently **disabled** are now counted and displayed separately (neutral-gray `⊘ N disabled` pill) instead of being lumped in with the caution/warning buckets. Enabled policies that meet the risk criteria still show as caution or warning as before. Hover any pill for the per-policy list with direct links.
 
-### Firefox multi-tab reliability
-
-Fixed a boot-race bug where opening two Jamf Pro tabs in Firefox shortly after browser start would leave the second tab without the extension. The post-startup safety-net injection now stays armed for two minutes, covering every matching tab that loads during that window.
-
 ### Apple School / Business Manager — searchable picker and a logo button
 
-The **Source Location / Organizational Unit** dropdown in the management panel used to stop at 200 entries with nothing to tell you the rest were missing. It now lists the whole tenant, and a **search box** above it finds one by name using the same server-side search Apple's own picker uses — so it stays fast no matter how many you have. Matches appear as a **clickable list right under the box**: click one (or arrow down and press Enter) and it's selected, no scrolling through the dropdown. Both dropdowns always keep the complete list, so searching never hides a choice. The buttons Jamf Extender adds to the ASM/ABM nav also show the **Jamf Extender icon** now instead of a generic gear, so it's obvious at a glance which controls are ours.
-
-### Apple Business Manager — missing buttons restored
-
-The Jamf Extender button next to ABM's **Management Services** nav entry never actually appeared: it was being appended to whichever copy of ABM's nav came first in the page, which is often the hidden responsive copy, and it was drawn as a text label that the nav's own clipping rules cut off. It is now the same button already used next to Organizational Units, it only ever attaches to the copy of the nav that's on screen, and it finds the entry by its visible name — so an Apple rename won't hide it again. The **⋯** button on individual MDM server rows, which had never rendered at all, now works too. Both open the MDM Server Management panel.
+The **Source Location / Organizational Unit** dropdown in the management panel used to stop at 200 entries with nothing to tell you the rest were missing. It now lists the whole tenant, and a **search box** above it finds one by name using the same search Apple's own picker uses — so it stays fast no matter how many you have. Matches appear as a **clickable list right under the box**: click one (or arrow down and press Enter) and it's selected, no scrolling through the dropdown. Both dropdowns always keep the complete list, so searching never hides a choice. The buttons Jamf Extender adds to the ASM/ABM nav also show the **Jamf Extender icon** now instead of a generic gear, so it's obvious at a glance which controls are ours.
 
 ### API Role Privilege Picker — edit-mode improvements
 
-When editing an existing API role, the picker now pre-ticks every privilege already on the role (by reading the Privileges combobox's selected-option chips — including across nested shadow roots — with a 10s retry loop for late-arriving chips). Saving via the picker's **Save Role** button now navigates back to the read-only view of the role instead of leaving the page stuck in edit mode.
+When editing an existing API role, the picker now pre-ticks every privilege already on the role. Saving via the picker's **Save Role** button now navigates back to the read-only view of the role instead of leaving the page stuck in edit mode.
 
 ## Features
 
@@ -149,7 +132,7 @@ When editing an existing API role, the picker now pre-ticks every privilege alre
 - **Search everything** — Live search across computers, mobile devices, users, policies, macOS + mobile configuration profiles, scripts, packages, computer/mobile groups, blueprints, compliance benchmarks, PreStage enrollments, buildings, departments, categories, and sites — plus a complete index of Settings and navigation destinations.
 - **Scoped queries** — Narrow with a prefix: object types (`computer:`, `policy:`, `profile:`, `group:`), fields (`serial:`, `id:`, `name:`, `mac:`, `udid:`, `username:`), inventory metadata (`model:`, `os:`, `build:`, `asset:`, `user:`), "which Macs have this app" (`app:Chrome`), and navigation (`settings:`, `go:`).
 - **Record-type filters** — A collapsible "Filter by type" section (starts collapsed) with checkbox pills limits which types are searched. Or type **`!`** for a suggestion dropdown (e.g. `!mob` highlights **Mobile Devices** — hit Enter to fill it in); the type locks into a chip while you keep typing, and backspace unlocks it.
-- **Exact match** — Wrap the term in quotes (`"yuresko"`) to match that literal string only, skipping fuzzy matching.
+- **Exact match** — Wrap the term in quotes (`"jsmith"`) to match that literal string only, skipping fuzzy matching.
 - **Fuzzy + keyboard-first** — Fuzzy matching with highlighted hits, relevance-ranked groups, and full keyboard control (↑↓ / Home / End, ↵ to open, ⌘↵ for a new tab, Esc to close).
 - **Uses your session** — Reuses your existing Jamf Pro sign-in (no second login, no Quick Setup needed); every request is read-only. Follows Jamf Pro's light/dark theme.
 - **Works in Jamf Protect + Jamf Security Cloud too** — The same ⌘K palette + nav-bar button appears on Jamf Protect and Jamf Security Cloud (RADAR). Type a page name (Alerts, Plans, Analytics, Devices, Reports, Settings, sub-pages like Web Protection or Exceptions, …) and it jumps you there by the console's own real route. On **Jamf Protect** it also searches computers, and on **Jamf Security Cloud (RADAR)** it searches devices by user name, email, or device type — reusing your signed-in session, no API client or setup.
@@ -227,10 +210,10 @@ When editing an existing API role, the picker now pre-ticks every privilege alre
 
 ### Dashboard Request Acceptance
 
-- **Inline Indicator** — On the Jamf Pro dashboard, a **"Request acceptance:"** figure appears next to the version string. Polls Jamf Pro's `GET /api/v1/health-status` endpoint and reads the `oneMinute` acceptance rate for each bucket (`api`, `ui`, `device`, …). Shows **"100%"** (every bucket admitted everything that arrived in the last minute), **"{N} at capacity"** (one or more buckets are at their throughput ceiling), or **"Unavailable"** / **"Unknown"** if the endpoint doesn't respond.
+- **Inline Indicator** — On the Jamf Pro dashboard, a **"Request acceptance:"** figure appears next to the version string. Reads Jamf Pro's own request acceptance rate over the last minute for each bucket (`api`, `ui`, `device`, …). Shows **"100%"** (every bucket admitted everything that arrived in the last minute), **"{N} at capacity"** (one or more buckets are at their throughput ceiling), or **"Unavailable"** / **"Unknown"** if the endpoint doesn't respond.
 - **What "at capacity" means** — It is **not** an outage or a reduced level of service. The bucket is running at its full concurrent throughput and telling the overflow to retry shortly. For `device`, an acceptance rate below 100% means Jamf Pro is processing the maximum number of concurrent MDM commands it allows and is deferring the rest — every device still gets serviced, just not in that same minute.
 - **Expandable Breakdown** — Click the chevron for a per-bucket list. Green at 100%, plain text while a bucket is merely at capacity, amber only below 75% acceptance, where sustained deferral is worth a look. Reflects Jamf Pro's own internal admission metrics — does not cover certificate expiry, disk space, backup state, APNs push latency, or patch feed freshness.
-- **"What this means"** — A collapsible explainer at the bottom of the breakdown, for anyone reading the numbers for the first time: what an acceptance ratio is, why below 100% means full throughput rather than reduced service, and what that specifically means for `device` (Jamf Pro is already running the maximum number of concurrent MDM commands it allows and is asking the rest to come back later — not processing fewer devices). Quotes the endpoint's own API documentation: *"Retrieve request acceptance ratios for this Jamf Pro node."*
+- **"What this means"** — A collapsible explainer at the bottom of the breakdown, for anyone reading the numbers for the first time: what an acceptance ratio is, why below 100% means full throughput rather than reduced service, and what that specifically means for `device` (Jamf Pro is already running the maximum number of concurrent MDM commands it allows and is asking the rest to come back later — not processing fewer devices).
 - **Toggle** — Show/hide via the **"Request acceptance (dashboard)"** toggle in Preferences (popup + sidebar). Defaults on; live, no reload.
 
 ### Jamf Security Cloud (Security Cloud)
@@ -250,18 +233,10 @@ When editing an existing API role, the picker now pre-ticks every privilege alre
 - **In-line Risk Scores** — On the mobile device apps list page (`mobileDeviceApps.html`), each app shows its security risk score, risk category, and recommendation from your app security provider. Data is fetched from the API Gateway URL you saved.
 - **Detailed Findings + History** — Click on an app's risk score to see detailed security findings (latest snapshot) and a time-series history of risk assessments. Track how app security risk has evolved over time.
 - **Manage Keys** — Replace the saved URL or key with **Update**, or delete any saved credential with **Remove** in settings.
-- **Testing another gateway** — Save that gateway's URL in the same form.
 
 ### Add Category Inline
 
-- **+ Add Category option** — pinned to the top of every category dropdown in Jamf Pro (Policies, Profiles, Apps, Patch Policies, Scripts, Packages, Restricted Software, eBooks). Selecting it opens a small modal that creates the category via `/api/v1/categories` and picks it in place — no need to navigate away. Requires the `Create Categories` privilege on the API role (auto-added by Quick Setup).
-
-### Usage Telemetry
-
-- **Self-UI interaction logging** — Records clicks and toggles on Jamf Extender's own injected controls (buttons, switches, dropdown options, modal actions), with the Jamf Pro tenant ID, feature/element id, label, action + value, page context, and timestamp.
-- **On-device** — Buffered in extension storage (capped) and mirrored to the service-worker console as JSON; nothing is sent off-device. Press **Cmd/Ctrl + Shift + Y** on a Jamf Pro tab to download the buffer as `jex-telemetry.json`.
-- **Tenant ID** — Resolved via `GET /api/v1/m2m/tenant-id` using your active Jamf Pro session (no API client); cached per instance.
-- **Future-proof** — One prefix-delegated capture listener covers every control following the extension's naming convention, so new features are logged automatically; a single delivery function makes adding a remote collector later trivial.
+- **+ Add Category option** — pinned to the top of every category dropdown in Jamf Pro (Policies, Profiles, Apps, Patch Policies, Scripts, Packages, Restricted Software, eBooks). Selecting it opens a small modal that creates the category and picks it in place — no need to navigate away. Requires the `Create Categories` privilege on the API role (auto-added by Quick Setup).
 
 ### Attachment Scanner
 
@@ -274,19 +249,8 @@ When editing an existing API role, the picker now pre-ticks every privilege alre
 
 - **Scan button** — On Settings → Computer Management → Packages, a "Scan Package Usage" button appears inline next to the pagination summary (or above the table in the Continuous table view). Click it to walk every policy and every Computer PreStage Enrollment for references to your packages.
 - **Per-row column** — After the scan, a new "Used" column appears to the left of the row-select checkboxes with a green ✓ (used) or red ✗ (no usage) chip per row. Hover the green ✓ for a popover listing the policies and prestages that reference that package.
-- **Inline delete** — Clicking a red ✗ confirms and then deletes the package via `/api/v1/packages/{id}`. Requires the `Delete Packages` privilege on the API role — auto-added by Quick Setup. The scan itself doesn't need any extra API privileges (it uses the captured Jamf Pro session token), so users without delete permission can still see which packages are unused.
-- **Download button on the package page** — On an individual package (`Settings → Computer Management → Packages → {package}`), a "Download" button is added immediately to the left of "History". It resolves the package's file name and a short-lived presigned download URL through the Jamf Pro API and hands it to the browser's download manager, so the file lands in your Downloads folder under its real name; the signed URL never reaches the page. Runs on your active Jamf Pro session (on the API-client fallback path it needs `Read Packages` + `Read Jamf Cloud Distribution Service Files`, both auto-added by Quick Setup). Only packages stored in the Jamf Cloud Distribution Service can be downloaded — file-share distribution points have no API download path, and that case is explained in a modal rather than failing silently.
-
-### DDM Explorer (full-content overlay)
-
-A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Concepts/DDM-Explorer) macOS/iOS app, built into Jamf Pro.
-
-- A "DDM Explorer" button (next to "MUT" in the Extender sidebar panel) opens a Declarative Device Management explorer that takes over the main content area while the Jamf Pro sidebar stays visible. Browse Apple's `device-management` GitHub repo — Activations, Configurations, Assets, Management, Status — with a branch picker, search, and OS filter.
-- The detail view renders parsed YAML: declaration type, supported OS versions, allowed scopes + enrollments, payload keys with nested subkeys, related status items, a Jamf Summary of expert notes, and notes.
-- Build payloads with a type-aware form, save declarations locally, manage them, and send to a single test device. Pick the device by name or serial (computer / computer_user / mobile_device / mobile_user channels) — the extension resolves `managementId` automatically — or paste a Management ID.
-- Send & Sync → POST to `/api/v1/ddm/device-declarations/{managementId}/{channel}` then sync. Remove & Sync wipes all declarations on the channel. Status reads back `/api/v1/ddm/{managementId}/status-items`.
-- No setup: every Jamf Pro call uses your active in-browser session token — no URL/credential entry, no Test Connection, no extra API client privileges for DDM endpoints.
-- Test-device exploration only — declarations may be reset/removed without notice; for production, use Blueprints.
+- **Inline delete** — Clicking a red ✗ confirms and then deletes the package. Requires the `Delete Packages` privilege on the API role — auto-added by Quick Setup. The scan itself needs no extra API privileges (it uses your Jamf Pro session), so users without delete permission can still see which packages are unused.
+- **Download button on the package page** — On an individual package (`Settings → Computer Management → Packages → {package}`), a "Download" button is added immediately to the left of "History". The file lands in your Downloads folder under its real name. Runs on your active Jamf Pro session (the API-client fallback needs `Read Packages` + `Read Jamf Cloud Distribution Service Files`, both auto-added by Quick Setup). Only packages stored in the Jamf Cloud Distribution Service can be downloaded; file-share distribution points get an explanatory message instead.
 
 ### Compliance Integrations (Microsoft / conditional access)
 
@@ -296,7 +260,7 @@ A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Conc
 
 ### Jamf Protect
 
-- **Quick Setup** — Detects `*.protect.jamfcloud.com` tabs and creates a read-only API client automatically using the Auth0 JWT captured from your browser session. Credentials are stored per origin.
+- **Quick Setup** — Detects `*.protect.jamfcloud.com` tabs and creates a read-only API client automatically using your signed-in browser session. Credentials are stored per origin.
 - **Computer Detail Panel** — When viewing a computer in Jamf Pro (`computers.html?id={id}`), if Protect credentials are configured, a "Jamf Protect" section appears at the top of the security side panel showing connection status (color-coded), last connection time, plan name, Protect agent version, and an alert summary grid showing High, Medium, and Low severity rows (color-coded: red, orange, yellow) with New and In Progress counts bucketed by 24h, 7d, and 30d time periods. The extension matches the computer by UDID across all configured Protect instances.
 - **Panel Toggle** — The Jamf Protect section on device detail pages can be hidden/shown via the "Jamf Protect panel" toggle in Preferences. Defaults to on.
 - **AI Visibility → Prevent Lists (Jamf Account)** — On the Jamf Account **AI Visibility** page (`account.jamf.com/ai-governance/{environmentId}/visibility`), a **"Configure Prevent Lists"** button sits to the left of the "N unique products in use" count (covering all products), and each product card gets its own **"Block {tool}"** link (scoped to that one tool). It reads the products and signing IDs directly from the page (no PDF upload), then opens a modal to tick which signing IDs to **block** — a checkbox for each tool's own signing ID plus one for each underlying process; **every checkbox is independent, nothing is checked by default, and ticking one never ticks another**. Each checked item becomes a Jamf Protect **Custom Prevent List** (block list, immediately active in every Plan deployed from Protect). The matching Jamf Protect instance is detected automatically from the environment being viewed (falling back to any configured Protect credentials). **At a glance, without clicking anything**, the page shows whether blocking is already configured: a green "Block Configured in Protect" pill appears next to each app and each already-blocked process, plus a summary pill ("All prevent lists configured (N)" or "N of M signing IDs blocked in Protect"). Signing IDs already on a Prevent List are badged "Already blocked" and skipped. Requires Jamf Protect credentials with a write-capable role.
@@ -304,8 +268,6 @@ A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Conc
 - **Export to Windows (Jamf Account AI Policies)** — On the Jamf Account **AI Governance → AI Policies** page (`account.jamf.com/ai-governance/*`), a **"Download Policies for Windows"** button in the list toolbar (inline with the search box and the All / Claude Code filter, far right) exports **every Claude Code and Claude Desktop policy at once** as a single `.zip` — one folder per policy plus an **"All Policy Import"** folder with combined PowerShell and Python scripts that create one Intune Platform Script per policy in a single run (each Intune script's display name carries the policy name + version; a mixed Claude Code + Claude Desktop bundle provisions correctly in one run). Each policy's three-dot menu also gains an **"Export for Windows"** item to download just that policy (named `{aitool}_{policyname}_version-{N}_{date}.zip`, with the full policy JSON as `metadata.json`). Both use the Jamf Account session automatically (no setup). **Claude Code** and **Claude Desktop** ("Claude Cowork") policies are exported at this time.
 
 ### Apple School Manager / Apple Business Manager (ASM / ABM)
-
-
 
 - **Location / Organizational Unit Management** — Gear-icon button next to the Location / Organizational Unit nav entry opens a cascade-delete panel: move all users to a target location → (ASM only) move all classes → reclaim all in-use VPP licenses → transfer all available VPP licenses → delete the location. Click Users, Apps or Books in the summary for a searchable list (apps and books show in-use and total counts; free apps with unlimited licenses show **Unlimited**). Step-by-step progress indicators show each step in real time. A confirmation prompt names every location before any destructive action. Permission failures are shown, not hidden: Apps / Books rows read **No access** and a banner explains why. Uses the live admin console session — no stored credentials, no setup.
 - **Searchable source picker** — The source dropdown now lists every location / organizational unit in the tenant instead of stopping at the first 200, and a search box above it finds one by name using the same server-side search the console's own picker uses. Matches show up as clickable rows you can select in one click (or with the arrow keys and Enter), and both dropdowns always keep the full set.
@@ -319,7 +281,7 @@ A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Conc
 - **Scope Updates** — Add, remove, or replace members of Computer Static Groups, Mobile Device Static Groups, User Static Groups, Computer Prestage Enrollments, and Mobile Device Prestage Enrollments using a single-column CSV of identifiers.
 - **Template Downloads** — Download pre-formatted CSV templates for all 8 update types directly from the modal. Attribute templates (Computers, Mobile Devices, Users) offer two options when clicked: "Pre-filled" fetches all identifiers from your Jamf Pro instance and downloads a CSV with the first column populated with real serial numbers or usernames; "Blank" downloads an empty template. Remaining columns are left blank so only the fields you fill in will be updated.
 - **Record Preview** — After uploading a CSV, browse through records one at a time to verify values before submitting. Fields show "(unchanged)" for blank cells and "will be cleared" for `CLEAR!` values.
-- **Background Processing** — Records are processed sequentially in the background service worker with per-record progress tracking. The popup can be closed and reopened without losing progress.
+- **Background Processing** — Records are processed one at a time with per-record progress tracking. The popup can be closed and reopened without losing progress.
 - **Cancel & Resume** — Cancel a running batch at any time. Reopen the popup to see current progress or results.
 - **Results & Log** — After completion, see succeeded/failed counts with a scrollable error list. Download a CSV log of all results.
 
@@ -333,7 +295,7 @@ A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Conc
 
 - **Encrypted Credential Storage** — Jamf Pro API credentials are stored in the macOS Keychain instead of unencrypted browser storage.
 - **Safari App Gateway** — The Jamf Extender Safari app acts as the Keychain gateway for all browsers. Safari uses Keychain automatically; Chrome, Edge, and Firefox opt in via "Set Up Other Browsers" in the Safari app.
-- **Cross-Browser Sharing** — Credentials saved in any browser are immediately available in all other browsers through a shared Keychain entry (service `com.jamf.jex`, account = Jamf Pro origin).
+- **Cross-Browser Sharing** — Credentials saved in any browser are immediately available in all other browsers through a shared Keychain entry.
 - **Automatic Migration** — Existing credentials in browser storage are migrated to Keychain on first launch after the helper becomes available. Falls back to browser storage if the Safari app is not installed.
 
 ### API Roles & Clients
@@ -346,17 +308,17 @@ A web port of the Jamf Concepts [Jamf DDM Explorer](https://github.com/Jamf-Conc
 
 - **VPP License Low-Balance Alert** — On the mobile device apps and Mac apps list pages, an orange pill appears to the left of the "New" button when any app's remaining VPP licenses fall below your threshold (configurable in the popup or sidebar Preferences, default 10%). Click the pill to open a drawer listing every app under the threshold with its current Remaining count and a header that shows the live "{N} app(s)" total.
 - **Ad-hoc Threshold Tuner** — The drawer includes an inline threshold input that re-filters the list on the fly without changing the saved preference. Each row links to the app's detail page in a new tab so you can replenish licenses without leaving the list view.
-- **VPP Dashboard Widget** — The Jamf Pro dashboard's "Inventory information" section gets a "VPP Licenses" card that reports how many Mobile and Mac apps are below your threshold in one place, with an expandable per-app list. The widget background-fetches the legacy mobile apps and Mac apps list pages, parses them locally, and links each row to its app detail in a new tab. No API calls or extra permissions — uses your existing session cookie. Show/hide via the **"Apps & Books widget (dashboard)"** toggle in Preferences (popup + sidebar). Defaults on; live, no reload.
+- **VPP Dashboard Widget** — The Jamf Pro dashboard's "Inventory information" section gets a "VPP Licenses" card that reports how many Mobile and Mac apps are below your threshold in one place, with an expandable per-app list. Each row links to the app's detail page in a new tab. No API client or extra permissions needed — it uses your existing session. Show/hide via the **"Apps & Books widget (dashboard)"** toggle in Preferences (popup + sidebar). Defaults on; live, no reload.
 
 ### Home Screen Layout Visual Builder
 
 - **Visual Builder button** — On iOS configuration profile edit pages with a Home Screen Layout payload, a **Visual Builder** button opens a fullscreen overlay with an iPhone or iPad mockup of the layout.
 - **Drag and drop** — Move apps between the dock, every page, and the picker pane on the right. Apps already on the layout grey out so you can't add them twice. Drop the whole upper area or the dock area for "snap to grid" placement; cross-page drag works via dwell on the prev/next arrows or by dropping straight onto the page-thumbnail strip.
 - **Inline trash** — A trash entry sits at the bottom of the page-thumbnail strip during a drag — drop a tile on it to remove without scrolling back to the picker. Removed apps reappear in the picker's inventory list.
-- **Real App Store icons** — The picker shows actual artwork for each inventory app, resolved lazily via iTunes Lookup as rows scroll into view (rate-limited, batched, cached). A continuous sweep retries any icons that didn't land on the first pass.
-- **Picker** — Pulls your mobile-device-apps inventory directly from the Jamf Pro API (`/JSSResource/mobiledeviceapplications`), plus a hardcoded Apple stock apps list and a paste-URL form for Web Clips. Chunked render keeps the initial paint fast even at 10,000 apps; type-to-search narrows the full list.
+- **Real App Store icons** — The picker shows actual artwork for each inventory app, loaded as rows scroll into view.
+- **Picker** — Lists your mobile device apps inventory plus Apple's stock apps, with a paste-URL form for Web Clips. Stays fast even with thousands of apps; type-to-search narrows the list.
 - **Folders** — Drop "New Folder" on a page, click the folder tile to open a 3×3 editor, drag apps in, rename, or delete. Folder delete releases the apps inside back to the picker so you can re-place them.
-- **Apply** — Writes the new layout via Jamf Pro's existing AJAX endpoints. The bridge handles the iframe reloads Jamf triggers on page-count and folder changes.
+- **Apply** — Saves the new layout to the profile.
 
 ### General
 
@@ -406,7 +368,7 @@ Now, when you view a device detail page in that Jamf Pro instance, the Security 
    - Read iOS Configuration Profiles
    - Read Mobile Device Applications
 
-   > **Note:** Blueprint scanning uses the browser session's Auth0 JWT (Platform API), not the API client — no blueprint-specific permissions are needed on the API role.
+   > **Note:** Blueprint features use your browser session, not the API client — no blueprint-specific permissions are needed on the API role.
 
    > **Note:** In normal use these read privileges are exercised by your **active Jamf Pro sign-in session**, not the API client — the API client's read access is only a fallback for when no session has been captured. The API client's write privileges (`Create Categories`, `Delete Packages`) are what actually gate the extension's user-initiated write actions.
 
@@ -439,10 +401,9 @@ Once configured, navigate to any of these Jamf Pro pages:
 | Mac apps list                              | **VPP low-license alert pill** to the left of "New" with click-through drawer (App Name / Remaining), ad-hoc threshold tuner, links open in a new tab                                                                                                                                                                      |
 | Mobile device app detail                   | Live XML/Plist validator on the AppConfig editor — bracket/tag/plist checks, line-number gutter, inline issue list (no credentials required)                                                                                                                                                                               |
 | API Role edit                              | Privilege Picker panel — resource-grouped CRUD grid, category filters, paste-CSV to filter, bulk select, direct save via API                                                                                                                                                                                               |
-| Packages list (Settings → Computer Mgmt)   | "Scan Package Usage" button next to the pagination summary; new "Used" column to the left of the checkbox column with green ✓ / red ✗ chips showing whether the package is referenced by any policy or computer prestage; hover ✓ for the list of policies/prestages; click ✗ to delete the package via `/api/v1/packages/{id}` (requires `Delete Packages` privilege)         |
-| Package detail page (`…/packages/{id}`)     | "Download" button added to the left of "History" — downloads the package file via a presigned Jamf Cloud Distribution Service URL resolved in the background (JCDS-hosted packages only)                                                                                     |
-| Any Jamf Pro page (sidebar panel)          | "DDM Explorer" button (next to MUT in the Extender panel) opens a full-content overlay: browse Apple's `device-management` GitHub repo, build/save declarations and predicates, send to a single test device (search by name/serial or paste a Management ID), trigger sync, read back DDM status items — all using your in-browser session token                          |
-| Dashboard                                  | Inline "Request acceptance:" status next to the Jamf Pro version — expandable per-bucket `oneMinute` acceptance rates; **VPP Licenses widget** in the Inventory information section listing Mobile + Mac apps below the configured threshold (background-fetches the apps list pages, no API calls)                                 |
+| Packages list (Settings → Computer Mgmt)   | "Scan Package Usage" button next to the pagination summary; new "Used" column to the left of the checkbox column with green ✓ / red ✗ chips showing whether the package is referenced by any policy or computer prestage; hover ✓ for the list of policies/prestages; click ✗ to delete the package (requires `Delete Packages` privilege)         |
+| Package detail page (`…/packages/{id}`)     | "Download" button added to the left of "History" — downloads the package file (Jamf Cloud Distribution Service-hosted packages only)                                                                                     |
+| Dashboard                                  | Inline "Request acceptance:" status next to the Jamf Pro version — expandable per-bucket acceptance rates; **VPP Licenses widget** in the Inventory information section listing Mobile + Mac apps below the configured threshold (background-fetches the apps list pages, no API calls)                                 |
 | Computer detail                            | Security Cloud side panel (requires Portal Group) + Jamf Protect status section (requires Protect credentials) + Compliance Integrations sidenav tab (Microsoft / conditional access)                                                                                                                                      |
 | Mobile device detail                       | Security Cloud side panel (risk, status, enrollment, last update, DNS traffic, threats, vulnerability per-software breakdown) with link to Security Cloud (requires Portal Group) + Compliance Integrations sidenav tab                                                                                                    |
 | Computer / Mobile advanced search          | "Compliance Integrations → Compliance Device ID" column option in the Add Column dropdown (per-row Microsoft / conditional-access lookup)                                                                                                                                                                                  |
